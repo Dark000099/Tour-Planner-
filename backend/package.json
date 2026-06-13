@@ -1,0 +1,14 @@
+{
+  "name": "@tour-planner/backend",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --no-warnings --watch server.js",
+    "start": "node --no-warnings server.js",
+    "test": "node --no-warnings --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
