@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+.npm-cache/
+node_modules/
+frontend/dist/
+data/*.db
+data/*.db-journal
+data/*.db-shm
+data/*.db-wal
+uploads/*
+!uploads/.gitkeep
+tmp-*.log

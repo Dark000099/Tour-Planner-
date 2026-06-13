@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Tour Planner India is a full-stack Indian travel agency mega project with package discovery, bookings, enquiries, payments, reviews, blogs, reports, and an admin management panel."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>Tour Planner India - Travel Agency Mega Project</title>
+    <script>
+      (() => {
+        try {
+          const storedTheme = localStorage.getItem("tourPlannerIndiaThemeV1");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme =
+            storedTheme || (prefersDark ? "dark" : "light");
+        } catch {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300a6a6'/%3E%3Cpath fill='%23fff7dc' d='M17 40 48 16 35 49l-7-13-11 4Z'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header" data-header>
+      <nav class="nav container" aria-label="Primary navigation">
+        <a class="brand" href="#home" aria-label="Tour Planner India home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M10 29 38 8 28 40l-6-12-12 1Z" />
+            </svg>
+          </span>
+          <span>Tour Planner India</span>
+        </a>
+
+        <button
+          class="nav__toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-controls="primary-menu"
+          aria-expanded="false"
+          data-nav-toggle
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="nav__menu" id="primary-menu" data-nav-menu>
+          <ul class="nav__list">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#packages">Packages</a></li>
+            <li><a href="#booking">Booking</a></li>
+            <li><a href="#profile">Profile</a></li>
+            <li><a href="#admin">Admin</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <div class="nav__actions">
+            <span class="nav__user" data-session-label>Guest</span>
+            <button
+              class="theme-toggle"
+              type="button"
+              aria-label="Switch to dark mode"
+              aria-pressed="false"
+              data-theme-toggle
+            >
+              <span class="theme-toggle__icon" aria-hidden="true">☀️</span>
+              <span data-theme-label>Light</span>
+            </button>
+            <button class="btn btn--small" type="button" data-open-auth>Login</button>
+            <button class="btn btn--small btn--outline" type="button" data-logout hidden>
+              Logout
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero__overlay"></div>
+        <div class="container hero__content reveal">
+          <p class="eyebrow">India-focused full stack mega project</p>
+          <h1 id="hero-title">Tour Planner India</h1>
+          <p class="hero__text">
+            A complete Indian travel agency website concept with domestic
+            packages, bookings, enquiries, payment tracking, customer reviews,
+            blogs, reports, and a centralized admin panel.
+          </p>
+          <div class="hero__actions" aria-label="Tour Planner India quick actions">
+            <a class="btn" href="#packages">Explore Packages</a>
+            <a class="btn btn--ghost" href="#admin">Open Admin Panel</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="search-panel" aria-label="Find your next trip">
+        <div class="container">
+          <form class="trip-search" data-trip-search>
+            <label>
+              <span>Destination</span>
+              <input name="destination" type="text" placeholder="Where to?" />
+            </label>
+            <label>
+              <span>Travel Type</span>
+              <select name="type">
+                <option value="">Any Type</option>
+                <option value="Beach">Goa Beach Escape</option>
+                <option value="Mountain">Himalayan Trek</option>
+                <option value="City">Indian City Break</option>
+                <option value="Family">Family Holiday</option>
+                <option value="Adventure">Adventure</option>
+                <option value="Heritage">Heritage Tour</option>
+              </select>
+            </label>
+            <label>
+              <span>Travel Date</span>
+              <input name="date" type="date" />
+            </label>
+            <button class="btn" type="submit">Search Tours</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="section section--intro" id="destinations">
+        <div class="container">
+          <div class="section__heading reveal">
+            <p class="eyebrow">Destination management</p>
+            <h2>Destination-wise packages for every travel mood</h2>
+            <p>
+              Browse featured destinations first, then use the package catalog
+              to filter trips by place, category, budget, and duration.
+            </p>
+          </div>
+
+          <div class="destination-grid" data-destination-grid></div>
+        </div>
+      </section>
+
+      <section class="section section--packages" id="packages">
+        <div class="container">
+          <div class="section__heading reveal">
+            <p class="eyebrow">Dynamic package listing</p>
+            <h2>Search, filter, view details, and book packages</h2>
+            <p>
+              This catalog is rendered with JavaScript from SQL-backed project
+              data. Admins can add packages, and customers can book or enquire
+              from the same website.
+            </p>
+          </div>
+
+          <div class="catalog-toolbar reveal" aria-label="Package filters">
+            <label>
+              <span>Search</span>
+              <input data-package-search type="search" placeholder="Search package or destination" />
+            </label>
+            <label>
+              <span>Destination</span>
+              <select data-destination-filter>
+                <option value="">All Destinations</option>
+              </select>
+            </label>
+            <label>
+              <span>Type</span>
+              <select data-type-filter>
+                <option value="">All Types</option>
+              </select>
+            </label>
+            <label>
+              <span>Budget</span>
+              <select data-budget-filter>
+                <option value="">Any Budget</option>
+                <option value="0-30000">Under INR 30,000</option>
+                <option value="30000-60000">INR 30,000 - INR 60,000</option>
+                <option value="60000-999999">INR 60,000+</option>
+              </select>
+            </label>
+            <label>
+              <span>Sort</span>
+              <select data-package-sort>
+                <option value="recommended">Recommended</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating-desc">Highest Rated</option>
+                <option value="title-asc">Name A-Z</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="catalog-summary">
+            <span data-package-count>0 packages available</span>
+            <button class="text-button" type="button" data-clear-filters>Clear filters</button>
+          </div>
+
+          <div class="package-grid package-grid--catalog" data-package-grid></div>
+          <div class="pagination-controls" data-package-pagination></div>
+        </div>
+      </section>
+
+      <section class="section section--booking" id="booking">
+        <div class="container">
+          <div class="section__heading reveal">
+            <p class="eyebrow">Booking and enquiry management</p>
+            <h2>Customer workflows that feed the admin dashboard</h2>
+            <p>
+              Bookings, enquiries, reviews, GST invoices, and payment updates
+              sync with backend APIs so the admin panel can manage real records.
+            </p>
+          </div>
+
+          <div class="booking-layout">
+            <form class="booking-card reveal" data-booking-form>
+              <h3>Book a trip</h3>
+              <div class="form-grid">
+                <label>
+                  <span>Full Name</span>
+                  <input name="name" type="text" placeholder="Your name" required />
+                </label>
+                <label>
+                  <span>Email</span>
+                  <input name="email" type="email" placeholder="you@example.com" required />
+                </label>
+                <label>
+                  <span>Phone</span>
+                  <input name="phone" type="tel" placeholder="8923997966" required />
+                </label>
+                <label>
+                  <span>Package</span>
+                  <select name="packageId" data-booking-package required></select>
+                </label>
+                <label>
+                  <span>Travelers</span>
+                  <input name="travelers" type="number" min="1" max="20" value="2" required />
+                </label>
+                <label>
+                  <span>Travel Date</span>
+                  <input name="date" type="date" required />
+                </label>
+              </div>
+              <label>
+                <span>Special Request</span>
+                <textarea name="notes" rows="4" placeholder="Hotel preferences, food needs, pickup details"></textarea>
+              </label>
+              <button class="btn" type="submit">Create Booking</button>
+            </form>
+
+            <div class="booking-stack">
+              <form class="booking-card reveal" data-enquiry-form>
+                <h3>Send an enquiry</h3>
+                <div class="form-grid">
+                  <label>
+                    <span>Name</span>
+                    <input name="name" type="text" required />
+                  </label>
+                  <label>
+                    <span>Email</span>
+                    <input name="email" type="email" required />
+                  </label>
+                  <label>
+                    <span>Destination</span>
+                    <input name="destination" type="text" placeholder="Goa, Kerala, Rajasthan" required />
+                  </label>
+                  <label>
+                    <span>Budget</span>
+                    <input name="budget" type="text" placeholder="INR 75,000" />
+                  </label>
+                </div>
+                <label>
+                  <span>Message</span>
+                  <textarea name="message" rows="3" placeholder="Tell us what kind of trip you want" required></textarea>
+                </label>
+                <button class="btn btn--outline" type="submit">Submit Enquiry</button>
+              </form>
+
+              <div class="booking-card reveal">
+                <h3>Payment status tracking</h3>
+                <p>
+                  Select a booking to view its current admin-managed payment and
+                  booking status.
+                </p>
+                <div class="tracker-row">
+                  <select data-payment-booking aria-label="Select booking to track"></select>
+                  <button class="btn btn--small" type="button" data-track-payment>Track</button>
+                </div>
+                <div class="tracker-row tracker-row--actions">
+                  <button class="btn btn--small" type="button" data-pay-now>
+                    Pay with UPI
+                  </button>
+                  <button class="btn btn--small btn--outline" type="button" data-view-invoice>
+                    View Invoice
+                  </button>
+                  <button class="btn btn--small btn--outline" type="button" data-download-invoice>
+                    Download PDF
+                  </button>
+                </div>
+                <p class="status-note" data-payment-result>No booking selected yet.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--management" id="management">
+        <div class="container">
+          <div class="system-layout">
+            <div class="system-layout__content reveal">
+              <p class="eyebrow">Project overview</p>
+              <h2>Travel Agency Website with Admin Panel and Travel Management System</h2>
+              <p>
+                This mega project brings together customer-facing travel
+                discovery and admin-side operations: packages, destinations,
+                itineraries, bookings, customers, offers, blogs, reviews,
+                payments, enquiries, and reports.
+              </p>
+              <div class="system-actions">
+                <a class="btn" href="#admin">Manage Data</a>
+                <a class="btn btn--outline" href="#features">View Modules</a>
+              </div>
+            </div>
+
+            <div class="admin-preview reveal" aria-label="Admin dashboard preview">
+              <div class="admin-preview__topbar">
+                <span></span>
+                <strong>Live Admin Snapshot</strong>
+              </div>
+              <div class="admin-stats" data-preview-stats>
+                <article>
+                  <span>Bookings</span>
+                  <strong>0</strong>
+                </article>
+                <article>
+                  <span>Revenue</span>
+                  <strong>INR 0</strong>
+                </article>
+                <article>
+                  <span>Enquiries</span>
+                  <strong>0</strong>
+                </article>
+              </div>
+              <div class="admin-preview__chart" aria-hidden="true">
+                <span style="height: 52%"></span>
+                <span style="height: 76%"></span>
+                <span style="height: 48%"></span>
+                <span style="height: 88%"></span>
+                <span style="height: 64%"></span>
+                <span style="height: 92%"></span>
+              </div>
+              <ul class="admin-preview__list" data-preview-activity>
+                <li><span></span> Dashboard activity will appear here</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="feature-grid" id="features" aria-label="Full stack project modules">
+            <article class="feature-card reveal">
+              <span class="feature-card__icon">01</span>
+              <h3>Secure user registration and login</h3>
+              <p>Backend mode stores PBKDF2 password hashes and role-safe user sessions.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-card__icon">02</span>
+              <h3>Admin authentication</h3>
+              <p>Admin-only API routes protect package, destination, booking, content, and upload actions.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-card__icon">03</span>
+              <h3>Dynamic package listing</h3>
+              <p>Package cards render from SQL-backed data and update when admins add records.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-card__icon">04</span>
+              <h3>Search, filter, sort, paginate</h3>
+              <p>Customers can search, filter, sort, and page through package results.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-card__icon">05</span>
+              <h3>Destination-wise packages</h3>
+              <p>Destination cards filter the catalog to packages for that selected place.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-card__icon">06</span>
+              <h3>Booking and enquiry management</h3>
+              <p>Bookings and enquiries feed directly into admin management tables.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-card__icon">07</span>
+              <h3>Razorpay and UPI payments</h3>
+              <p>Razorpay Checkout runs when keys are configured, with a UPI demo fallback for local testing.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-card__icon">08</span>
+              <h3>GST invoice generation</h3>
+              <p>Bookings calculate 5% GST and generate invoice records with receipt previews.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-card__icon">09</span>
+              <h3>Upload folder storage</h3>
+              <p>Admin image uploads are saved in the server uploads folder and tracked in SQL.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-card__icon">10</span>
+              <h3>Email and SMS confirmations</h3>
+              <p>Booking and enquiry workflows send SMTP/Twilio alerts when credentials are configured.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-card__icon">11</span>
+              <h3>User profile and booking history</h3>
+              <p>Customers can view their bookings, payment status, totals, and invoice numbers.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-card__icon">12</span>
+              <h3>Admin dashboard with statistics</h3>
+              <p>Dashboard cards show bookings, revenue, customers, follow-ups, and content.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-card__icon">13</span>
+              <h3>Blog and review management</h3>
+              <p>Admins publish blogs and moderate customer reviews for the public website.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-card__icon">14</span>
+              <h3>Security validation</h3>
+              <p>Backend APIs validate required fields, roles, payments, dates, uploads, and request data.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-card__icon">15</span>
+              <h3>Deployment and submission assets</h3>
+              <p>The project includes setup notes, deployment files, tests, and a submission report.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-card__icon">16</span>
+              <h3>Responsive design for mobile and desktop</h3>
+              <p>The public website and admin panel adapt across desktop, tablet, and mobile.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--profile" id="profile">
+        <div class="container">
+          <div class="section__heading reveal">
+            <p class="eyebrow">User profile</p>
+            <h2>Booking history and invoices</h2>
+            <p>
+              Logged-in customers can view their trip bookings, GST invoice
+              totals, payment status, and booking history in one place.
+            </p>
+          </div>
+          <div class="profile-grid" data-profile-panel>
+            <article class="booking-card">
+              <h3>Profile access</h3>
+              <p>Login as a customer to view your booking history.</p>
+              <button class="btn" type="button" data-open-auth>Login to Profile</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--content" id="content">
+        <div class="container">
+          <div class="content-layout">
+            <div class="reveal">
+              <p class="eyebrow">Blog management</p>
+              <h2>Travel stories and offers</h2>
+              <div class="blog-list" data-blog-list></div>
+            </div>
+
+            <form class="review-card reveal" data-review-form>
+              <p class="eyebrow">Customer review management</p>
+              <h2>Share a travel review</h2>
+              <div class="form-grid">
+                <label>
+                  <span>Name</span>
+                  <input name="name" type="text" required />
+                </label>
+                <label>
+                  <span>Rating</span>
+                  <select name="rating" required>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Very Good</option>
+                    <option value="3">3 - Good</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                <span>Package</span>
+                <select name="packageId" data-review-package required></select>
+              </label>
+              <label>
+                <span>Review</span>
+                <textarea name="message" rows="4" placeholder="How was your trip?" required></textarea>
+              </label>
+              <button class="btn" type="submit">Submit Review</button>
+              <div class="review-list" data-review-list></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--admin" id="admin">
+        <div class="container">
+          <div class="section__heading reveal">
+            <p class="eyebrow">Centralized admin panel</p>
+            <h2>Manage packages, bookings, payments, customers, content, and reports</h2>
+            <p>
+              Use the India demo admin login to unlock the dashboard. All actions are
+              saved through SQL-backed APIs in backend mode, with browser
+              storage kept only as a static fallback.
+            </p>
+          </div>
+
+          <div class="admin-gate reveal" data-admin-gate>
+            <div>
+              <h3>Admin authentication required</h3>
+              <p>
+                Demo admin credentials: <strong>admin@tourplannerindia.com</strong>
+                and password <strong>admin123</strong>.
+              </p>
+            </div>
+            <button class="btn" type="button" data-admin-login>Login as Admin</button>
+          </div>
+
+          <div class="admin-shell" data-admin-shell hidden>
+            <aside class="admin-sidebar" aria-label="Admin sections">
+              <button class="admin-tab is-active" type="button" data-admin-tab="overview">
+                Dashboard
+              </button>
+              <button class="admin-tab" type="button" data-admin-tab="packages">
+                Packages
+              </button>
+              <button class="admin-tab" type="button" data-admin-tab="destinations">
+                Destinations
+              </button>
+              <button class="admin-tab" type="button" data-admin-tab="bookings">
+                Bookings
+              </button>
+              <button class="admin-tab" type="button" data-admin-tab="enquiries">
+                Enquiries
+              </button>
+              <button class="admin-tab" type="button" data-admin-tab="customers">
+                Customers
+              </button>
+              <button class="admin-tab" type="button" data-admin-tab="content">
+                Blogs & Reviews
+              </button>
+              <button class="admin-tab" type="button" data-admin-tab="reports">
+                Reports
+              </button>
+            </aside>
+
+            <div class="admin-main">
+              <section class="admin-panel is-active" data-admin-panel="overview">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Live statistics</p>
+                    <h3>Dashboard overview</h3>
+                  </div>
+                  <button class="text-button" type="button" data-reset-demo>Reset demo data</button>
+                </div>
+                <div class="stat-grid" data-admin-stats></div>
+                <div class="admin-columns">
+                  <div class="admin-card">
+                    <h4>Recent activity</h4>
+                    <ul class="activity-list" data-admin-activity></ul>
+                  </div>
+                  <div class="admin-card">
+                    <h4>Operational summary</h4>
+                    <div data-admin-summary></div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="admin-panel" data-admin-panel="packages">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Image upload and packages</p>
+                    <h3>Add a travel package</h3>
+                  </div>
+                </div>
+                <form class="admin-form" data-admin-package-form>
+                  <label>
+                    <span>Package Title</span>
+                    <input name="title" type="text" required />
+                  </label>
+                  <label>
+                    <span>Destination</span>
+                    <input name="destination" type="text" required />
+                  </label>
+                  <label>
+                    <span>Type</span>
+                    <select name="type" required>
+                      <option>Beach</option>
+                      <option>Mountain</option>
+                      <option>City</option>
+                      <option>Family</option>
+                      <option>Adventure</option>
+                      <option>Heritage</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Duration</span>
+                    <input name="duration" type="text" placeholder="6 Days" required />
+                  </label>
+                  <label>
+                    <span>Price Per Person</span>
+                    <input name="price" type="number" min="1" required />
+                  </label>
+                  <label>
+                    <span>Max Guests</span>
+                    <input name="guests" type="number" min="1" value="10" required />
+                  </label>
+                  <label>
+                    <span>Image URL</span>
+                    <input name="image" type="url" placeholder="https://..." />
+                  </label>
+                  <label>
+                    <span>Upload Image</span>
+                    <input name="imageFile" type="file" accept="image/*" />
+                  </label>
+                  <label class="form-wide">
+                    <span>Description</span>
+                    <textarea name="description" rows="3" required></textarea>
+                  </label>
+                  <button class="btn" type="submit">Add Package</button>
+                </form>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Package</th>
+                        <th>Destination</th>
+                        <th>Type</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody data-admin-package-table></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="admin-panel" data-admin-panel="destinations">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Destination image upload</p>
+                    <h3>Manage destinations</h3>
+                  </div>
+                </div>
+                <form class="admin-form" data-admin-destination-form>
+                  <label>
+                    <span>Destination Name</span>
+                    <input name="name" type="text" required />
+                  </label>
+                  <label>
+                    <span>Country / Region</span>
+                    <input name="country" type="text" required />
+                  </label>
+                  <label>
+                    <span>Image URL</span>
+                    <input name="image" type="url" placeholder="https://..." />
+                  </label>
+                  <label>
+                    <span>Upload Image</span>
+                    <input name="imageFile" type="file" accept="image/*" />
+                  </label>
+                  <label>
+                    <span>Status</span>
+                    <select name="status">
+                      <option>Featured</option>
+                      <option>Active</option>
+                      <option>Hidden</option>
+                    </select>
+                  </label>
+                  <label class="form-wide">
+                    <span>Short Description</span>
+                    <textarea name="description" rows="3" required></textarea>
+                  </label>
+                  <button class="btn" type="submit">Add Destination</button>
+                </form>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Destination</th>
+                        <th>Country</th>
+                        <th>Packages</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody data-admin-destination-table></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="admin-panel" data-admin-panel="bookings">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Booking and payment status</p>
+                    <h3>Manage trip bookings</h3>
+                  </div>
+                </div>
+                <div class="admin-filters" aria-label="Admin booking filters">
+                  <label>
+                    <span>Search</span>
+                    <input data-admin-booking-search type="search" placeholder="Booking, customer, email, package" />
+                  </label>
+                  <label>
+                    <span>Booking Status</span>
+                    <select data-admin-booking-status-filter>
+                      <option value="">All Statuses</option>
+                      <option value="Pending">Pending</option>
+                      <option value="Confirmed">Confirmed</option>
+                      <option value="Completed">Completed</option>
+                      <option value="Cancelled">Cancelled</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Payment Status</span>
+                    <select data-admin-payment-status-filter>
+                      <option value="">All Payments</option>
+                      <option value="Unpaid">Unpaid</option>
+                      <option value="Paid">Paid</option>
+                      <option value="Failed">Failed</option>
+                      <option value="Refunded">Refunded</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Sort</span>
+                    <select data-admin-booking-sort>
+                      <option value="created-desc">Newest First</option>
+                      <option value="date-asc">Travel Date</option>
+                      <option value="total-desc">Highest Total</option>
+                      <option value="name-asc">Customer A-Z</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Package</th>
+                        <th>Total</th>
+                        <th>Booking</th>
+                        <th>Payment</th>
+                      </tr>
+                    </thead>
+                    <tbody data-admin-booking-table></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="admin-panel" data-admin-panel="enquiries">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Lead management</p>
+                    <h3>Manage enquiries</h3>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Destination</th>
+                        <th>Budget</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody data-admin-enquiry-table></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="admin-panel" data-admin-panel="customers">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Customer records</p>
+                    <h3>Registered users and booking customers</h3>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Source</th>
+                      </tr>
+                    </thead>
+                    <tbody data-admin-customer-table></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="admin-panel" data-admin-panel="content">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Website content</p>
+                    <h3>Manage blogs and customer reviews</h3>
+                  </div>
+                </div>
+                <form class="admin-form" data-admin-blog-form>
+                  <label>
+                    <span>Blog Title</span>
+                    <input name="title" type="text" required />
+                  </label>
+                  <label>
+                    <span>Category</span>
+                    <input name="category" type="text" placeholder="Travel Tips" required />
+                  </label>
+                  <label class="form-wide">
+                    <span>Excerpt</span>
+                    <textarea name="excerpt" rows="3" required></textarea>
+                  </label>
+                  <button class="btn" type="submit">Publish Blog</button>
+                </form>
+                <div class="admin-columns">
+                  <div class="admin-card">
+                    <h4>Blogs</h4>
+                    <div data-admin-blog-list></div>
+                  </div>
+                  <div class="admin-card">
+                    <h4>Reviews</h4>
+                    <div data-admin-review-list></div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="admin-panel" data-admin-panel="reports">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Reports</p>
+                    <h3>Travel agency performance report</h3>
+                  </div>
+                </div>
+                <div class="report-grid" data-admin-reports></div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="places">
+        <div class="container">
+          <div class="split-section">
+            <div class="split-section__content reveal">
+              <p class="eyebrow">Popular Indian places</p>
+              <h2>India trips worth planning around</h2>
+              <p>
+                Destination specialists pair iconic Indian sights with local
+                finds, so each route has the right balance of ease and discovery.
+              </p>
+              <a class="btn" href="#booking">Create Custom Route</a>
+            </div>
+
+            <div class="place-list" aria-label="Popular Tour Planner India places">
+              <article class="place-card reveal">
+                <img
+                  src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=700&q=80"
+                  alt="The Taj Mahal framed by gardens in warm morning light"
+                />
+                <div>
+                  <h3>Golden Triangle</h3>
+                  <p>Delhi, Agra, Jaipur, palaces, markets, and the Taj Mahal.</p>
+                </div>
+              </article>
+              <article class="place-card reveal">
+                <img
+                  src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=700&q=80"
+                  alt="A tropical green coastline with blue water"
+                />
+                <div>
+                  <h3>Kerala Backwaters</h3>
+                  <p>Houseboats, tea hills, beaches, Ayurveda, and slow travel.</p>
+                </div>
+              </article>
+              <article class="place-card reveal">
+                <img
+                  src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80"
+                  alt="A scenic mountain lake surrounded by high green hills"
+                />
+                <div>
+                  <h3>Himalayan Escapes</h3>
+                  <p>Himachal, Kashmir, mountain towns, meadows, and scenic roads.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta" id="contact">
+        <div class="container cta__inner reveal">
+          <div>
+            <p class="eyebrow">Ready when you are</p>
+            <h2>Start planning Indian holidays and managing travel in one place.</h2>
+          </div>
+          <a class="btn btn--light" href="#booking">Start Booking</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div>
+          <a class="brand brand--footer" href="#home" aria-label="Tour Planner India home">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48" role="img">
+                <path d="M10 29 38 8 28 40l-6-12-12 1Z" />
+              </svg>
+            </span>
+            <span>Tour Planner India</span>
+          </a>
+          <p>
+            India-focused travel agency mega project with customer booking
+            flows and admin-side travel management.
+          </p>
+        </div>
+        <div>
+          <h2>Website</h2>
+          <ul>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#packages">Packages</a></li>
+            <li><a href="#booking">Booking</a></li>
+            <li><a href="#content">Blogs & Reviews</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Admin Modules</h2>
+          <ul>
+            <li><a href="#admin">Dashboard</a></li>
+            <li><a href="#admin">Bookings</a></li>
+            <li><a href="#admin">Payments</a></li>
+            <li><a href="#admin">Reports</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:hello@tourplannerindia.example">hello@tourplannerindia.example</a></li>
+            <li><a href="tel:+918923997966">8923997966</a></li>
+            <li>Open daily, 9 AM - 7 PM IST</li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer__bottom">
+        <span>&copy; 2026 Tour Planner India. All rights reserved.</span>
+        <a href="#home">Back to top</a>
+      </div>
+    </footer>
+
+    <div class="modal" data-modal="auth" hidden>
+      <div class="modal__panel modal__panel--small" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <button class="modal__close" type="button" aria-label="Close modal" data-close-modal>&times;</button>
+        <p class="eyebrow">Account access</p>
+        <h2 id="auth-title">Login or create an account</h2>
+        <div class="auth-tabs" role="tablist" aria-label="Authentication tabs">
+          <button class="auth-tab is-active" type="button" data-auth-tab="login">Login</button>
+          <button class="auth-tab" type="button" data-auth-tab="register">Register</button>
+        </div>
+
+        <form class="auth-form is-active" data-login-form>
+          <label>
+            <span>Role</span>
+            <select name="role">
+              <option value="customer">Customer</option>
+              <option value="admin">Admin</option>
+            </select>
+          </label>
+          <label>
+            <span>Email</span>
+            <input name="email" type="email" placeholder="customer@tourplannerindia.com" required />
+          </label>
+          <label>
+            <span>Password</span>
+            <input name="password" type="password" placeholder="customer123" required />
+          </label>
+          <p class="helper-text">
+            Admin demo: admin@tourplannerindia.com / admin123. Customer demo:
+            customer@tourplannerindia.com / customer123.
+          </p>
+          <button class="btn" type="submit">Login</button>
+        </form>
+
+        <form class="auth-form" data-register-form>
+          <label>
+            <span>Name</span>
+            <input name="name" type="text" required />
+          </label>
+          <label>
+            <span>Email</span>
+            <input name="email" type="email" required />
+          </label>
+          <label>
+            <span>Password</span>
+            <input name="password" type="password" minlength="6" required />
+          </label>
+          <button class="btn" type="submit">Create Customer Account</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" data-modal="package" hidden>
+      <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="package-detail-title">
+        <button class="modal__close" type="button" aria-label="Close modal" data-close-modal>&times;</button>
+        <div data-package-detail></div>
+      </div>
+    </div>
+
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
