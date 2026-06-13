@@ -57,7 +57,19 @@ Open `http://127.0.0.1:5000`.
 
 ## Vercel
 
-Use Vercel for the React frontend only if the backend is deployed separately. In that split setup, update the frontend API base URL to the deployed backend URL. For the simplest full-stack deployment, prefer Render, Railway, or Docker because the Node server serves both frontend and backend together.
+Use Vercel for the React frontend only if the backend is deployed separately. The repo includes `vercel.json` with:
+
+- Install command: `npm install`
+- Build command: `npm run build`
+- Output directory: `frontend/dist`
+
+Set this Vercel environment variable so the frontend can call the deployed Node backend:
+
+```text
+VITE_API_BASE_URL=https://your-backend-url
+```
+
+For the simplest full-stack deployment, prefer Render, Railway, or Docker because the Node server serves both frontend and backend routes together. Vercel serverless functions are not ideal for this current SQLite/upload-based backend without further conversion.
 
 ## Production Checklist
 

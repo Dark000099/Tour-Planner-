@@ -3,8 +3,10 @@ import { createRoot } from "react-dom/client";
 import QRCode from "qrcode";
 import "./react-overrides.css";
 
-const API_BASE =
-  window.location.port === "5173" ? "http://127.0.0.1:5000" : "";
+const API_BASE = (
+  import.meta.env.VITE_API_BASE_URL ||
+  (window.location.port === "5173" ? "http://127.0.0.1:5000" : "")
+).replace(/\/$/, "");
 const SESSION_KEY = "tourPlannerIndiaSessionV1";
 const THEME_KEY = "tourPlannerIndiaThemeV1";
 const BOOKING_ACCESS_KEY = "tourPlannerIndiaBookingAccessV1";

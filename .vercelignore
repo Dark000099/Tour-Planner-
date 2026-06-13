@@ -1,0 +1,14 @@
+node_modules
+frontend/dist
+.npm-cache
+data/*.db
+data/*.db-journal
+data/*.db-shm
+data/*.db-wal
+uploads/*
+!uploads/.gitkeep
+server.py
+requirements.txt
+tests/
+__pycache__/
+tmp-*.log

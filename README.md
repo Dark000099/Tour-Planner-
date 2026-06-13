@@ -94,10 +94,11 @@ If Windows PowerShell blocks `npm`, use `npm.cmd` in the same commands.
 |-- Dockerfile
 |-- DEPLOYMENT.md
 |-- PROJECT_REPORT.md
+|-- vercel.json
 `-- README.md
 ```
 
-The older plain HTML/Python files are kept in the repository for reference, but the primary runnable app is now React + Node.js.
+The primary runnable app is React + Node.js. `node_modules/`, build output, logs, local databases, and uploaded files are intentionally ignored by Git.
 
 ## How To Run Locally
 
@@ -196,6 +197,18 @@ Admin-only routes require:
 ```text
 Authorization: Bearer <session-token>
 ```
+
+## Vercel Frontend Deployment
+
+This repo includes `vercel.json` so Vercel builds the React frontend from `frontend/dist`.
+
+For a working full-stack deployment on Vercel, host the Node backend separately on Render/Railway/Docker and set this Vercel environment variable:
+
+```text
+VITE_API_BASE_URL=https://your-backend-url
+```
+
+For the simplest full-stack deployment, use Render or Railway because the Node backend serves both the React app and `/api/*` routes from one service.
 
 ## Environment Variables
 

@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 .env
+.vercel/
 .npm-cache/
 node_modules/
 frontend/dist/
